@@ -1,7 +1,3 @@
-/**
- * @author Naveen K Wodeyar
- * @date 29-Nov-2026
- */
 package com.string.code;
 
 /**
@@ -12,7 +8,9 @@ package com.string.code;
  *
  * StringBuffer is also synchronized, making it thread-safe.
  *
- * @author Java Learner
+ * @author Naveen K Wodeyar
+ * @date 29-Nov-2026
+ *
  */
 public class StringBufferMutabilityExample {
 
@@ -47,5 +45,10 @@ public class StringBufferMutabilityExample {
         // Reversing the existing string
         message.reverse();
         System.out.println("After reverse: " + message);
+        
+        message.reverse();
+        System.out.println("After reverse: " + message);
+        
     }
+    
 }
