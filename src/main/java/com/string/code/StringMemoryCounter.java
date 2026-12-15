@@ -1,69 +1,55 @@
 package com.string.code;
 
 /**
- * Problem: Count String Objects in String Pool and Heap.
+ * Counts String objects created in the String Pool and Heap memory
+ * in a fresh JVM where the literals are not yet pooled.
  *
- * Concepts:
- * 1. String Constant Pool
- * 2. Heap Memory
- * 3. String immutability
- * 4. Object references
- *
- * Assumption:
- * This program runs in a fresh JVM and the literals
- * are not already present in the String Pool.
- * 
  * @author Naveen K Wodeyar
  * @date 11-Dec-2026
- *
  */
 public class StringMemoryCounter {
 
     /**
-     * Entry point of the program.
+     * Runs the String memory count example with basic input and output validation.
      *
-     * Memory Analysis:
-     *
-     * String firstString = "Java";
-     *   -> Creates one pooled String object.
-     *
-     * String secondString = "Java";
-     *   -> Reuses the existing pooled object.
-     *
-     * new String("Java");
-     *   -> Creates one additional Heap String object.
-     *
-     * new String("Python");
-     *   -> Creates one pooled object for "Python"
-     *      and one additional Heap object.
+     * @param args optional command-line arguments (unused)
      */
     public static void main(String[] args) {
+        try {
+            if (args == null) {
+                throw new IllegalArgumentException("Arguments array cannot be null.");
+            }
 
-        String firstString = "Java";
-        String secondString = "Java";
+            // Adds "Java" to the String Pool (1 pool object).
+            String firstString = "Java";
 
-        String thirdString = new String("Java");
-        String fourthString = new String("Python");
+            // Reuses "Java" from the String Pool (0 new objects).
+            String secondString = "Java";
 
-        String fifthString = "Python";
+            // Creates a new Heap object; "Java" is already in the pool (1 heap object).
+            String thirdString = new String("Java");
 
-        // String Pool contains:
-        // 1. "Java"
-        // 2. "Python"
-        int stringPoolCount = 2;
+            // Adds "Python" to the pool and creates a Heap object (1 pool + 1 heap).
+            String fourthString = new String("Python");
 
-        // Heap contains:
-        // 1. new String("Java")
-        // 2. new String("Python")
-        int heapObjectCount = 2;
+            // Reuses "Python" from the String Pool (0 new objects).
+            String fifthString = "Python";
 
-        System.out.println("String Pool Objects: "
-                + stringPoolCount);
+            // Pooled literals: "Java", "Python"
+            int stringPoolCount = 2;
 
-        System.out.println("Heap Objects: "
-                + heapObjectCount);
+            // Heap instances from `new String(...)`: "Java", "Python"
+            int heapObjectCount = 2;
 
-        System.out.println("Total Objects: "
-                + (stringPoolCount + heapObjectCount));
+            int totalObjects = Math.addExact(stringPoolCount, heapObjectCount);
+
+            System.out.println("String Pool Objects: " + stringPoolCount);
+            System.out.println("Heap Objects: " + heapObjectCount);
+            System.out.println("Total Objects: " + totalObjects);
+        } catch (IllegalArgumentException | ArithmeticException ex) {
+            System.err.println("Input or calculation error: " + ex.getMessage());
+        } catch (Exception ex) {
+            System.err.println("Unexpected error while running StringMemoryCounter: " + ex.getMessage());
+        }
     }
 }
